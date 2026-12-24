@@ -34,6 +34,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 47291
 
 The dashboard reads local agent records. Clicking **Refresh** on an account contacts its provider. Helm shares summaries across joined machines. These summaries exclude credentials and raw conversations.
 
+### Antigravity OAuth migration
+
+Local usage reports and quota readings from a running, signed-in Antigravity IDE need no new settings. With the IDE closed, **Refresh** can still use an existing access token with more than five minutes left.
+
+To renew an expiring token, set both `ANTIGRAVITY_CLIENT_ID` and `ANTIGRAVITY_CLIENT_SECRET` in the environment of the dashboard process or its user service, then restart it. Use an authorized OAuth client that matches the refresh token. Changing clients may require signing in again with the matching client. Keep values out of the checkout and command history. If you cannot configure a matching client, use the IDE for limits. Missing configuration stops renewal before any OAuth request.
+
+Earlier public revisions exposed embedded client credentials. Removing the defaults leaves those values in Git history and existing copies. Treat them as compromised. The credential owner should revoke or rotate them. Do not reuse the old values.
+
 <details>
 <summary>Where the numbers come from</summary>
 
