@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { groupByProvider } = require('../public/provider-groups');
+const { groupByProvider, promptCacheSummary } = require('../public/provider-groups');
 const acct = (id, provider, tokens) => ({ id, provider, allTime: { cost: tokens / 100, tokens },
   today: { cost: tokens / 100, tokens }, daily: [{ date: '2026-10-04', cost: tokens / 100, tokens }],
   models: [{ modelName: 'model', tokens: { input: tokens }, cost: { input: tokens / 100, total: tokens / 100 } }],
@@ -30,4 +30,26 @@ test('provider grouping propagates missing detail and total-only costs', () => {
   const g = groupByProvider([a])[0];
   assert.equal(g.dailyUnavailable, true);
   assert.equal(g.models[0].totalCostOnly, true);
+});
+
+// One million Sonnet 5 writes and one million Sol reads on 2026-08-20.
+const writes = { provider: 'claude', allTime: { cost: 2.50 },
+  cache: { cacheWrite: 1_000_000, writePremiumUsd: 0.50, netSavedUsd: -0.50 } };
+const reads = { provider: 'codex', allTime: { cost: 0.50 },
+  cache: { cacheRead: 1_000_000, savedUsd: 4.50, netSavedUsd: 4.50 } };
+
+test('a write-only provider still contributes its premium to combined savings', () => {
+  const report = promptCacheSummary(groupByProvider([writes, reads]));
+  assert.equal(report.spent, 3);
+  assert.equal(report.net, 4);
+  assert.equal(report.spent + report.net, 7);
+  assert.equal(report.hit, 1, 'writes are outside the read hit rate');
+});
+
+test('a write-only report shows the premium even without a hit rate', () => {
+  const report = promptCacheSummary(groupByProvider([writes]));
+  assert.equal(report.write, 1_000_000);
+  assert.equal(report.hit, null);
+  assert.equal(report.net, -0.50);
+  assert.equal(report.spent + report.net, 2);
 });

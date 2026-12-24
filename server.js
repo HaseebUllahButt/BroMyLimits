@@ -107,23 +107,12 @@ const ANTIGRAVITY_ENDPOINTS = [
   'https://daily-cloudcode-pa.sandbox.googleapis.com',
 ].filter((endpoint, i, all) => endpoint && all.indexOf(endpoint) === i);
 const ANTIGRAVITY_TOKEN_EARLY_REFRESH_MS = 5 * 60_000;
-const ANTIGRAVITY_LIVE_REFRESH_MS = 60_000;
 const antigravityTokens = new Map();
 const antigravityLimits = new Map();
-const lastAntigravityLiveAttemptAt = new Map();
 
-// These are Google's public Antigravity desktop OAuth client values. They are
-// not an account credential; custom values can be supplied through the same
-// environment variables supported by pi-antigravity.
-const ANTIGRAVITY_CLIENT_ID = process.env.ANTIGRAVITY_CLIENT_ID || Buffer.from(
-  'MTA3MTAwNjA2MDU5MS10bWhzc2luMmgyMWxjcmUyMzV2dG9sb2poNGc0MDNlc' +
-  'C5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbQ==',
-  'base64',
- ).toString('utf8');
-const ANTIGRAVITY_CLIENT_SECRET = process.env.ANTIGRAVITY_CLIENT_SECRET || Buffer.from(
-  'R09DU1BYLUs1OEZXUjQ' + '4NkxkTEoxbUxCOHNYQzR6NnFEQWY=',
-  'base64',
- ).toString('utf8');
+const ANTIGRAVITY_CONFIG_ERROR =
+  'Antigravity OAuth renewal requires ANTIGRAVITY_CLIENT_ID and ANTIGRAVITY_CLIENT_SECRET. ' +
+  'Set both in the dashboard environment and restart, or open the signed-in Antigravity IDE.';
 
 function getAntigravityCliTokenPath() {
   return process.env.ANTIGRAVITY_CLI_TOKEN_PATH
@@ -171,9 +160,13 @@ function antigravityHeaders(token) {
 
 async function refreshAntigravityToken(credentials) {
   if (!credentials.refresh) throw new Error('no Antigravity refresh token');
+  // Local IDE readings and usable access tokens do not need OAuth client configuration.
+  const clientId = process.env.ANTIGRAVITY_CLIENT_ID?.trim();
+  const clientSecret = process.env.ANTIGRAVITY_CLIENT_SECRET?.trim();
+  if (!clientId || !clientSecret) throw new Error(ANTIGRAVITY_CONFIG_ERROR);
   const body = new URLSearchParams({
-    client_id: ANTIGRAVITY_CLIENT_ID,
-    client_secret: ANTIGRAVITY_CLIENT_SECRET,
+    client_id: clientId,
+    client_secret: clientSecret,
     grant_type: 'refresh_token',
     refresh_token: credentials.refresh,
   });
@@ -221,10 +214,10 @@ async function postAntigravity(pathname, token, body = {}) {
         signal: AbortSignal.timeout(20_000),
       });
       const text = await res.text();
-      let data;
-      try { data = JSON.parse(text); } catch { data = {}; }
-      if (res.ok) return data;
-      lastError = `${pathname} ${res.status}: ${data?.error?.message || text.slice(0, 200)}`;
+      if (res.ok) {
+        try { return JSON.parse(text); } catch { return null; }
+      }
+      lastError = `${pathname} ${res.status}`;
     } catch (error) {
       lastError = error instanceof Error ? error.message : String(error);
     }
@@ -242,12 +235,21 @@ function compactAntigravityLabel(groupName, bucketName) {
     .replace(/\s+Limit$/i, '');
   return `${group} · ${bucket}`;
 }
+
+const ANTIGRAVITY_QUOTA_ERROR = 'Antigravity returned no usable quota data. Try again or open the signed-in IDE.';
+
 function parseAntigravityRateLimits(summary, assist) {
+  // A partial or empty summary must not replace a good observation. Both
+  // endpoints of the fraction range are valid, including a fully spent bucket.
+  if (summary?.error || !Array.isArray(summary?.groups)) return null;
   const windows = [];
-  for (const group of summary?.groups || []) {
-    for (const bucket of group.buckets || []) {
-      if (typeof bucket.remainingFraction !== 'number') continue;
-      const remaining = Math.max(0, Math.min(1, bucket.remainingFraction));
+  for (const group of summary.groups) {
+    if (!Array.isArray(group?.buckets)) return null;
+    for (const bucket of group.buckets) {
+      const remaining = bucket?.remainingFraction;
+      if (!Number.isFinite(remaining) || remaining < 0 || remaining > 1) return null;
+      if (bucket.resetTime != null &&
+          (typeof bucket.resetTime !== 'string' || !Number.isFinite(Date.parse(bucket.resetTime)))) return null;
       windows.push({
         label: compactAntigravityLabel(group.displayName, bucket.displayName || bucket.window),
         percent: Math.round((1 - remaining) * 100),
@@ -256,6 +258,7 @@ function parseAntigravityRateLimits(summary, assist) {
       });
     }
   }
+  if (!windows.length) return null;
   const productTier = assist?.paidTier || assist?.currentTier;
   return {
     fetchedAtMs: Date.now(),
@@ -263,7 +266,7 @@ function parseAntigravityRateLimits(summary, assist) {
     live: true,
     source: 'antigravity-quota-summary',
     windows,
-    planLabel: productTier?.name || null,
+    planLabel: typeof productTier?.name === 'string' ? productTier.name : null,
   };
 }
 
@@ -274,7 +277,9 @@ async function fetchLiveAntigravityRateLimits(token) {
       metadata: { ideType: 'ANTIGRAVITY', platform: 'PLATFORM_UNSPECIFIED', pluginType: 'GEMINI' },
     }).catch(() => null),
   ]);
-  return parseAntigravityRateLimits(summary, assist);
+  const limits = parseAntigravityRateLimits(summary, assist);
+  if (!limits) throw new Error(ANTIGRAVITY_QUOTA_ERROR);
+  return limits;
 }
 
 // --- failing providers ------------------------------------------------------
@@ -287,13 +292,6 @@ async function fetchLiveAntigravityRateLimits(token) {
 // forgets the whole history.
 const FAIL_BACKOFF_MS = [60_000, 5 * 60_000, 15 * 60_000, 60 * 60_000];
 const failureState = new Map(); // key -> { n, at, message }
-
-function failureHold(key) {
-  const f = failureState.get(key);
-  if (!f) return false;
-  const wait = FAIL_BACKOFF_MS[Math.min(f.n - 1, FAIL_BACKOFF_MS.length - 1)];
-  return Date.now() - f.at < wait;
-}
 
 function noteFailure(key, message) {
   const prev = failureState.get(key);
@@ -468,15 +466,50 @@ async function getAntigravityLocalRateLimits() {
   return null;
 }
 
-async function getAntigravityRateLimits(account, force = false) {
-  const now = Date.now();
+function cachedAntigravityLimits(reading, note) {
+  const ageMinutes = Math.max(0, Math.round((Date.now() - reading.fetchedAtMs) / 60000));
+  return { ...reading, live: false, ageMinutes, note };
+}
 
+// Provider errors may include response bodies. Keep them out of the UI, logs and backoff report.
+function antigravityFailureMessage(error) {
+  const message = error?.message;
+  if (message === ANTIGRAVITY_CONFIG_ERROR || message === ANTIGRAVITY_QUOTA_ERROR) return message;
+  if (message === 'no Antigravity refresh token' || message === 'no Antigravity credentials') {
+    return 'Antigravity needs a new sign-in. Open the IDE or sign in again.';
+  }
+  const status = /^OAuth refresh ([45]\d\d)$/.exec(message);
+  if (status) return `Antigravity OAuth renewal failed (HTTP ${status[1]}). Check the client settings and sign-in.`;
+  return 'Antigravity quota refresh failed. Try again or open the signed-in IDE.';
+}
+
+// The aggregate can be recent even when its last real quota observation is old.
+function restoreAntigravityLimits(account, now) {
+  const reading = account.rateLimits;
+  if (!reading || account.provider !== 'antigravity' || account.id !== 'antigravity-default' || account.remote) return;
+  // A stopped IDE produces an explanatory placeholder, not a quota observation.
+  if (reading.live === false && reading.windows?.length === 0) return;
+  const age = now - reading.fetchedAtMs;
+  if (reading.error || !Number.isFinite(reading.fetchedAtMs) || age < 0 || age > STALE_MAX_MS ||
+      !['antigravity-language-server', 'antigravity-quota-summary'].includes(reading.source) ||
+      !Array.isArray(reading.windows) || !reading.windows.length ||
+      !reading.windows.every(w => Number.isFinite(w?.percent) && w.percent >= 0 && w.percent <= 100)) {
+    account.rateLimits = null;
+    return;
+  }
+  const current = antigravityLimits.get(account.id);
+  const latest = current && current.fetchedAtMs >= reading.fetchedAtMs ? current : reading;
+  antigravityLimits.set(account.id, latest);
+  account.rateLimits = cachedAntigravityLimits(latest);
+}
+
+async function getAntigravityRateLimits(account, force = false) {
   // The local language server first, always. It is the same data, it is on
   // loopback, and it costs no request to anyone's servers - so a background
   // pass never reaches for the network at all.
   const local = await getAntigravityLocalRateLimits();
   if (local) {
-    antigravityLimits.set(account.id, { value: local, at: now });
+    antigravityLimits.set(account.id, local);
     clearFailure(`antigravity:${account.id}`);
     return local;
   }
@@ -485,11 +518,11 @@ async function getAntigravityRateLimits(account, force = false) {
   // Nothing local to read: serve what was last known and stop there. The
   // remote call is reserved for an explicit Refresh.
   if (!force) {
-    if (cached) return { ...cached.value, ageMinutes: Math.round((now - cached.at) / 60000), live: false };
+    if (cached) return cachedAntigravityLimits(cached);
     // Say why there is nothing rather than drawing an empty card. The IDE
     // holds these numbers; when it is closed nobody local knows them.
     return {
-      fetchedAtMs: now,
+      fetchedAtMs: Date.now(),
       live: false,
       source: 'antigravity-language-server',
       windows: [],
@@ -497,26 +530,22 @@ async function getAntigravityRateLimits(account, force = false) {
     };
   }
   const failKey = `antigravity:${account.id}`;
-  if (!force && failureHold(failKey)) {
-    return cached ? cached.value : { error: failureState.get(failKey)?.message, backingOff: true };
-  }
-  lastAntigravityLiveAttemptAt.set(account.id, now);
   try {
     const token = await getAntigravityAccessToken();
     const fresh = await fetchLiveAntigravityRateLimits(token);
-    antigravityLimits.set(account.id, { value: fresh, at: now });
+    antigravityLimits.set(account.id, fresh);
     clearFailure(failKey);
     return fresh;
   } catch (error) {
-    const message = error?.message || String(error);
-    noteFailure(failKey, message);
-    const { n } = failureState.get(failKey);
-    // Say it once per escalation, not once per pass: this used to print every
-    // five minutes forever.
-    if (n <= FAIL_BACKOFF_MS.length) {
-      console.error(`cc-usage-dashboard: Antigravity rate-limit fetch failed (${n}x, backing off): ${message}`);
+    const message = antigravityFailureMessage(error);
+    if (message !== ANTIGRAVITY_CONFIG_ERROR) {
+      noteFailure(failKey, message);
+      const { n } = failureState.get(failKey);
+      if (n <= FAIL_BACKOFF_MS.length) {
+        console.error(`cc-usage-dashboard: Antigravity rate-limit fetch failed (${n}x, backing off): ${message}`);
+      }
     }
-    return cached ? cached.value : { error: message };
+    return cached ? cachedAntigravityLimits(cached, message) : { error: message };
   }
 }
 
@@ -1734,7 +1763,9 @@ async function scanClaudeSessionFiles(projectsDir) {
  * API already speaks. Pricing happens here, once per (date, model) pair, so a
  * rate table edit is reflected on the next read with no rescan at all.
  */
-function priceFolded(folded, priceFor) {
+function priceFolded(folded, priceFor, provider) {
+  // Keep the date for prompt savings too. A model can span several rate cards.
+  const cacheRows = [];
   const byDate = new Map();
   const byModel = new Map();
   for (const [key, t] of folded) {
@@ -1742,6 +1773,7 @@ function priceFolded(folded, priceFor) {
     const date = key.slice(0, cut);
     const model = key.slice(cut + 1);
     const cost = priceFor(model, t, date);
+    cacheRows.push({ modelName: model, tokens: t, date });
 
     const day = byDate.get(date) || { date, costUSD: 0, totalTokens: 0, unpriced: false };
     day.totalTokens += t.total || 0;
@@ -1767,6 +1799,7 @@ function priceFolded(folded, priceFor) {
     byModel.set(model, cur);
   }
   return {
+    cache: cacheStatsFor(cacheRows, provider),
     daily: [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)),
     models: [...byModel.values()].sort((a, b) => b.cost.total - a.cost.total),
   };
@@ -1784,7 +1817,7 @@ async function scanClaudeSessions(configDir, opts = {}) {
   const root = path.join(configDir, 'projects');
   const files = await scanClaudeSessionFiles(root);
   const stats = await claudeSessionCache.scan(files, { ...opts, root });
-  return { ...priceFolded(claudeSessionCache.fold(files), claudeBucketCost), stats };
+  return { ...priceFolded(claudeSessionCache.fold(files), claudeBucketCost, 'claude'), stats };
 }
 
 async function getClaudeAccountUsage(account, force, { rescanFiles = false, rebuild = false } = {}) {
@@ -1794,6 +1827,7 @@ async function getClaudeAccountUsage(account, force, { rescanFiles = false, rebu
   ]);
   const section = summarize(scanned.daily, 'costUSD');
   section.rateLimits = rateLimits;
+  section.cache = scanned.cache;
   section.models = scanned.models;
   section.usageSources = ['Claude Code'];
   section.scan = scanned.stats;
@@ -2062,7 +2096,7 @@ async function scanCodexSessions(configDir, opts = {}) {
   const root = path.join(configDir, 'sessions');
   const files = await scanCodexSessionFiles(root);
   const stats = await codexRolloutCache.scan(files, { ...opts, root });
-  const priced = priceFolded(codexRolloutCache.fold(files), codexBucketCost);
+  const priced = priceFolded(codexRolloutCache.fold(files), codexBucketCost, 'codex');
 
   let latestLimit = null;
   let latestLimitTime = 0;
@@ -2098,6 +2132,7 @@ async function getCodexAccountUsage(account, force, { rescanFiles = false, rebui
 
   const section = summarize(scanned.daily, 'costUSD');
   section.rateLimits = rateLimits;
+  section.cache = scanned.cache;
   section.models = scanned.models;
   section.usageSources = ['Codex CLI'];
   section.planLabel = rateLimits?.planLabel || null;
@@ -2989,15 +3024,15 @@ function applyArchivedUsage(section, archived) {
 // the fresh rate. The honest number is what is left after the toll.
 
 /** Per-million rates for one model as {input, cacheRead, cacheWrite}, or null. */
-function cacheRatesFor(modelName, provider) {
+function cacheRatesFor(modelName, provider, date) {
   const flat = (r) => r && { input: r.input, cacheRead: r.cachedInput, cacheWrite: r.input };
   switch (provider) {
     case 'claude': {
-      const r = claudeRatesFor(modelName, new Date().toISOString().slice(0, 10));
+      const r = claudeRatesFor(modelName, date ?? new Date().toISOString().slice(0, 10));
       return r && { input: r.input, cacheRead: r.cacheRead, cacheWrite: r.cacheWrite };
     }
     case 'codex':
-      return flat(CODEX_PRICING[String(modelName || '').replace(/-\d{4}-\d{2}-\d{2}$/, '')]);
+      return flat(codexRatesForModel(modelName, date));
     case 'devin':
       return flat(CODEX_PRICING[devinBaseModel(modelName)]);
     case 'antigravity':
@@ -3020,6 +3055,7 @@ function cacheStatsFor(models, provider) {
   // four-column table, so reading it as cache here would invent a number.
   if (provider === 'grok') return null;
 
+  const byModel = new Map();
   for (const m of models || []) {
     const t = m.tokens || {};
     const input = t.input || 0;
@@ -3030,7 +3066,7 @@ function cacheStatsFor(models, provider) {
     out.cacheWrite += cacheWrite;
     out.output += t.output || 0;
 
-    const rates = cacheRatesFor(m.modelName, provider);
+    const rates = cacheRatesFor(m.modelName, provider, m.date);
     if (!rates) {
       if (cacheRead || cacheWrite) out.unpriced = true;
       continue;
@@ -3040,14 +3076,16 @@ function cacheStatsFor(models, provider) {
     out.savedUsd += saved;
     out.writePremiumUsd += premium;
     out.wouldHaveCostUsd += (cacheRead * rates.input) / 1e6;
-    const denom = input + cacheRead;
-    out.models.push({
-      modelName: m.modelName,
-      hitRate: denom ? cacheRead / denom : 0,
-      cacheRead,
-      freshInput: input,
-      savedUsd: saved - premium,
-    });
+    const row = byModel.get(m.modelName) || { modelName: m.modelName, cacheRead: 0, freshInput: 0, savedUsd: 0 };
+    row.cacheRead += cacheRead;
+    row.freshInput += input;
+    row.savedUsd += saved - premium;
+    byModel.set(m.modelName, row);
+  }
+  for (const row of byModel.values()) {
+    const denom = row.freshInput + row.cacheRead;
+    row.hitRate = denom ? row.cacheRead / denom : 0;
+    out.models.push(row);
   }
   const denom = out.freshInput + out.cacheRead;
   out.hitRate = denom ? out.cacheRead / denom : 0;
@@ -3065,7 +3103,7 @@ async function getAccountUsage(account, force, { rescanFiles = false, rebuild = 
   else if (account.provider === 'opencode') section = await getOpencodeAccountUsage(account, force, { rebuild });
   else if (account.provider === 'devin') section = await getDevinAccountUsage(account, force, { rebuild });
   else throw new Error(`unknown provider ${account.provider}`);
-  section.cache = cacheStatsFor(section.models, account.provider);
+  section.cache ??= cacheStatsFor(section.models, account.provider);
   return { id: account.id, provider: account.provider, label: account.label, ...section };
 }
 
@@ -3097,7 +3135,8 @@ const STALE_MAX_MS = 60 * 60_000;
 // Bumped whenever the shape of an account section changes: the disk cache
 // holds whole replies, so a stale one silently serves the old shape and the
 // new field simply never appears (prompt-cache stats, added at v4).
-const DISK_CACHE_VERSION = 7;
+// v8 retires replies that valued all prompt savings at current rates.
+const DISK_CACHE_VERSION = 8;
 const DISK_CACHE_PATH = path.join(__dirname, 'usage-cache.json');
 const SCAN_INDEX_PATH = process.env.CC_USAGE_SCAN_INDEX || path.join(__dirname, 'scan-index.json');
 const fileCaches = [claudeSessionCache, codexRolloutCache, dbResultCache];
@@ -3109,8 +3148,10 @@ async function loadDiskCache() {
     const data = JSON.parse(raw);
     if (!data || data.cacheVersion !== DISK_CACHE_VERSION || !Array.isArray(data.accounts)) return null;
     data.accounts = data.accounts.filter((account) => !isProviderDisabled(account.provider));
-    const age = Date.now() - Date.parse(data.fetchedAt);
+    const now = Date.now();
+    const age = now - Date.parse(data.fetchedAt);
     if (!(age >= 0) || age > STALE_MAX_MS) return null;
+    for (const account of data.accounts) restoreAntigravityLimits(account, now);
     return data;
   } catch {
     return null;

@@ -53,6 +53,28 @@
       return g;
     }).sort((a, b) => (order.indexOf(a.provider) < 0 ? 99 : order.indexOf(a.provider)) - (order.indexOf(b.provider) < 0 ? 99 : order.indexOf(b.provider)));
   }
-  if (typeof module === 'object' && module.exports) module.exports = { groupByProvider };
-  else root.groupByProvider = groupByProvider;
+  // The hit rate only has a denominator for reads or fresh input, but a
+  // write-only provider still pays a premium that reduces total savings.
+  function promptCacheSummary(accounts) {
+    let fresh = 0, read = 0, write = 0, net = 0, spent = 0;
+    let best = null, unpriced = false;
+    for (const account of accounts) {
+      spent += account.allTime.cost;
+      const c = account.cache;
+      if (!c || (!c.cacheRead && !c.freshInput && !c.cacheWrite)) continue;
+      fresh += c.freshInput;
+      read += c.cacheRead;
+      write += c.cacheWrite;
+      net += c.savedUsd - c.writePremiumUsd;
+      unpriced ||= c.unpriced;
+      if (!best || c.netSavedUsd > best.cache.netSavedUsd ||
+          (c.netSavedUsd === best.cache.netSavedUsd && c.hitRate > best.cache.hitRate)) best = account;
+    }
+    if (!best) return null;
+    const hit = fresh + read ? read / (fresh + read) : null;
+    return { fresh, read, write, hit, net, spent, unpriced, best };
+  }
+
+  if (typeof module === 'object' && module.exports) module.exports = { groupByProvider, promptCacheSummary };
+  else Object.assign(root, { groupByProvider, promptCacheSummary });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

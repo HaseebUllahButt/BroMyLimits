@@ -11,7 +11,7 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f5f7fa;
+    --bg: #fff;
     --surface: #ffffff;
     --surface-2: #eef2f6;
     --surface-3: #e3e9ef;
@@ -19,29 +19,27 @@
     --border-strong: #c9d3dd;
     --ink: #1a1917;
     --ink-soft: #3d3a34;
-    --ink-dim: #667384;
-    --ink-faint: #98a5b3;
-    --accent: #c65f2d;
-    --accent-2: #28799b;
+    --ink-dim: #475765;
+    --ink-faint: #5d6c79;
+    --accent: #9d431c;
+    --accent-2: #096d69;
     --accent-3: #7355a8;
     --accent-4: #2f8f6b;
     --accent-2-soft: rgba(40, 121, 155, 0.1);
     /* A softer categorical palette for account/report charts. These stay
        distinct without relying on the more urgent status colors below. */
-    --report-1: #cf725f;
+    --report-1: #ba5740;
     --report-2: #3e8ea0;
-    --report-3: #7a6fb0;
+    --report-3: #6358a3;
     --report-4: #649478;
     --report-5: #b28b4f;
     --report-6: #a36c88;
     --report-7: #687f98;
-    --good: #31834a;
-    --warn: #bd751f;
-    --bad: #bf493f;
-    --radius: 11px;
-    --radius-lg: 16px;
-    --shadow-xs: 0 1px 2px rgba(36, 52, 68, 0.04);
-    --shadow-sm: 0 1px 2px rgba(36, 52, 68, 0.05), 0 8px 24px -14px rgba(36, 52, 68, 0.28);
+    --good: #227045;
+    --warn: #905809;
+    --bad: #b63730;
+    --radius: 5px;
+    --radius-lg: 6px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --font: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -50,8 +48,8 @@
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --bg: #10151b;
-      --surface: #182029;
+      --bg: #141b21;
+      --surface: #141b21;
       --surface-2: #202b36;
       --surface-3: #2a3743;
       --border: #2d3b48;
@@ -59,9 +57,9 @@
       --ink: #eef4f8;
       --ink-soft: #cbd6df;
       --ink-dim: #94a4b3;
-      --ink-faint: #61717f;
+      --ink-faint: #9baebd;
       --accent: #ed8b54;
-      --accent-2: #70c2e5;
+      --accent-2: #6ed5c8;
       --accent-3: #b69be8;
       --accent-4: #66cf9d;
       --accent-2-soft: rgba(112, 194, 229, 0.13);
@@ -75,35 +73,31 @@
       --good: #78c98b;
       --warn: #efa75c;
       --bad: #ee8278;
-      --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.25);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 16px -8px rgba(0, 0, 0, 0.4);
     }
   }
 
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #10151b; --surface: #182029; --surface-2: #202b36; --surface-3: #2a3743;
+    --bg: #141b21; --surface: #141b21; --surface-2: #202b36; --surface-3: #2a3743;
     --border: #2d3b48; --border-strong: #405261;
-    --ink: #eef4f8; --ink-soft: #cbd6df; --ink-dim: #94a4b3; --ink-faint: #61717f;
-    --accent: #ed8b54; --accent-2: #70c2e5; --accent-3: #b69be8; --accent-4: #66cf9d;
+    --ink: #eef4f8; --ink-soft: #cbd6df; --ink-dim: #94a4b3; --ink-faint: #9baebd;
+    --accent: #ed8b54; --accent-2: #6ed5c8; --accent-3: #b69be8; --accent-4: #66cf9d;
     --accent-2-soft: rgba(112, 194, 229, 0.13);
     --report-1: #e58b76; --report-2: #67b6c0; --report-3: #9e91d1;
     --report-4: #83b391; --report-5: #d5ae70; --report-6: #c48fae; --report-7: #9eb7ce;
     --good: #78c98b; --warn: #efa75c; --bad: #ee8278;
-    --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.25);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 16px -8px rgba(0, 0, 0, 0.4);
   }
 
   :root[data-theme="light"] {
     color-scheme: light;
-    --bg: #f5f7fa; --surface: #ffffff; --surface-2: #eef2f6; --surface-3: #e3e9ef;
+    --bg: #fff; --surface: #ffffff; --surface-2: #eef2f6; --surface-3: #e3e9ef;
     --border: #dfe5eb; --border-strong: #c9d3dd;
-    --ink: #1c2732; --ink-soft: #3b4a58; --ink-dim: #667384; --ink-faint: #98a5b3;
-    --accent: #c65f2d; --accent-2: #28799b; --accent-3: #7355a8; --accent-4: #2f8f6b;
+    --ink: #1c2732; --ink-soft: #3b4a58; --ink-dim: #475765; --ink-faint: #5d6c79;
+    --accent: #9d431c; --accent-2: #096d69; --accent-3: #7355a8; --accent-4: #2f8f6b;
     --accent-2-soft: rgba(40, 121, 155, 0.1);
-    --report-1: #cf725f; --report-2: #3e8ea0; --report-3: #7a6fb0;
+    --report-1: #ba5740; --report-2: #3e8ea0; --report-3: #6358a3;
     --report-4: #649478; --report-5: #b28b4f; --report-6: #a36c88; --report-7: #687f98;
-    --good: #31834a; --warn: #bd751f; --bad: #bf493f;
+    --good: #227045; --warn: #905809; --bad: #b63730;
   }
 
   select option, select optgroup {
@@ -127,17 +121,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 100% 100%, color-mix(in srgb, var(--accent-2) 4%, transparent), transparent 60%);
-  }
-
   /* Full viewport shell — no page scroll */
   .shell {
     position: relative;
@@ -158,10 +141,7 @@
     z-index: 20;
     margin: 0 -1.25rem;
     padding: 0 1.25rem;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(14px) saturate(1.15);
-    -webkit-backdrop-filter: blur(14px) saturate(1.15);
-    border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    border-bottom: 1px solid var(--border);
   }
   .navbar-top {
     display: flex;
@@ -182,9 +162,7 @@
   .brand-mark {
     width: 1.3rem;
     height: 1.3rem;
-    border-radius: 6px;
-    background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    background: url(/favicon.svg) center / contain no-repeat;
     flex: none;
   }
   .updated {
@@ -201,18 +179,18 @@
     height: 6px;
     border-radius: 50%;
     background: var(--good);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 16%, transparent);
-    animation: live 2.4s var(--ease) infinite;
   }
-  @keyframes live {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
+  .updated[data-state="loading"]::before { background: var(--ink-faint); }
+  .updated[data-state="error"]::before { background: var(--bad); }
+  .usage-state { margin: 2rem auto; max-width: 30rem; text-align: center; }
+  .usage-state h2 { margin: 0; font-size: 1.05rem; }
+  .usage-state p { color: var(--ink-dim); font-size: 0.875rem; }
+  .usage-alert { display: flex; justify-content: center; align-items: center; gap: 1rem; padding: 0.5rem; color: var(--bad); font-size: 0.85rem; }
+  .usage-alert[hidden] { display: none; }
 
   .tabs {
     display: flex;
-    gap: 0.3rem;
-    padding: 0 0 0.7rem;
+    gap: clamp(1rem, 2vw, 1.75rem);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -223,9 +201,9 @@
     align-items: center;
     gap: 0.4rem;
     flex: none;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
+    padding: 0.55rem 0.1rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--ink-dim);
     font: inherit;
@@ -247,26 +225,10 @@
   .dot.xai { background: var(--report-6); }
   .dot.devin { background: var(--report-5); }
   .dot.opencode { background: var(--report-4); }
-  .tab:hover {
-    color: var(--ink-soft);
-    background: color-mix(in srgb, var(--surface-2) 70%, transparent);
-  }
-  .tab.active {
-    color: var(--ink);
-    background: var(--surface);
-    border-color: var(--border);
-    box-shadow: var(--shadow-xs);
-  }
-  .tab.active .dot {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tab-accent, var(--accent)) 18%, transparent);
-  }
-  .tab.settings-tab {
-    margin-left: auto;
-    color: var(--ink-faint);
-  }
-  .tab.report-tab .dot { background: var(--good); }
-  .tab.settings-tab:hover,
-  .tab.settings-tab.active { color: var(--ink-dim); }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+  .tab.settings-tab { margin-left: auto; }
+  .provider-tabs { display: contents; }
 
   /* Main fills remaining viewport */
   main {
@@ -275,7 +237,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    padding-top: 1.15rem;
+    padding-top: 0.8rem;
   }
 
   .panel {
@@ -321,7 +283,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 1rem 1.1rem;
-    box-shadow: var(--shadow-sm);
+
     flex: none;
   }
   .card.models-card {
@@ -338,11 +300,10 @@
   }
   .card-title {
     margin: 0 0 0.7rem;
-    font-size: 0.7rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-dim);
+    letter-spacing: -0.012em;
+    color: var(--ink);
     flex: none;
   }
 
@@ -361,13 +322,11 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 0.7rem 0.8rem;
-    box-shadow: var(--shadow-xs);
+
   }
   .stat .label {
-    font-size: 0.67rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     color: var(--ink-dim);
     margin-bottom: 0.2rem;
   }
@@ -483,9 +442,7 @@
   th {
     color: var(--ink-dim);
     font-weight: 500;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.75rem;
     background: var(--surface);
     position: sticky;
     top: 0;
@@ -565,7 +522,7 @@
   .settings-body {
     flex: 1;
     min-height: 0;
-    overflow: hidden;
+    overflow-y: auto;
   }
 
   /* Aggregate report — fills viewport, no page scroll */
@@ -584,7 +541,7 @@
     gap: 0.75rem;
     align-items: stretch;
   }
-  .bars-card { display: flex; flex-direction: column; gap: 0.55rem; justify-content: flex-start; align-self: start; }
+  .bars-card { display: flex; flex-direction: column; gap: 0.55rem; justify-content: flex-start; min-width: 0; }
   .bar-chart-empty { min-height: 96px; display: flex; align-items: center; }
   .bar-row + .bar-row { margin-top: 0.55rem; }
 
@@ -592,13 +549,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.4rem;
+    gap: 1.1rem;
+    flex: 1;
     min-height: 0;
   }
   .donut-box {
     position: relative;
-    width: 144px;
-    height: 144px;
+    width: clamp(120px, 13vw, 150px);
+    aspect-ratio: 1;
     flex: none;
     animation: donut-pop 0.45s var(--ease);
   }
@@ -680,9 +638,10 @@
   }
   .donut-legend-row {
     flex: none;
-    margin: 0 -0.45rem;
-    padding: 0.3rem 0.45rem;
-    border-radius: 10px;
+    margin: 0;
+    padding: 0.35rem;
+    border-radius: 3px;
+    cursor: pointer;
     transition: background 0.15s var(--ease), opacity 0.18s var(--ease);
     animation: legend-in 0.45s var(--ease) backwards;
   }
@@ -690,6 +649,7 @@
     from { opacity: 0; transform: translateY(3px); }
     to { opacity: 1; transform: none; }
   }
+  .donut-legend-row:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
   .donut-legend-row:hover { background: color-mix(in srgb, var(--surface-2) 75%, transparent); }
   .donut-legend-row.pinned { background: color-mix(in srgb, var(--surface-2) 95%, transparent); }
   .donut-legend-row.donut-fade { opacity: 0.3; }
@@ -729,7 +689,7 @@
   }
   .bar-row-val span { color: var(--ink-dim); font-weight: 400; }
   .bar-chart-track {
-    height: 9px;
+    height: 5px;
     border-radius: 999px;
     background: var(--surface-3);
     overflow: hidden;
@@ -750,8 +710,11 @@
     color: var(--good); font-variant-numeric: tabular-nums;
   }
   .cache-hero .cap { color: var(--ink-dim); font-size: 0.8rem; }
-  .cache-saved { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .cache-note { color: var(--ink-dim); font-size: 0.74rem; line-height: 1.5; }
+  .cache-note { color: var(--ink-dim); font-size: 0.8rem; line-height: 1.5; }
+  .cache-note p { margin: 0.65rem 0 0; }
+  .cache-amounts { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0.4rem; }
+  .cache-amounts dd { margin: 0; text-align: right; font-family: var(--mono); color: var(--ink); }
+  .cache-amounts dt:last-of-type, .cache-amounts dd:last-of-type { font-weight: 600; color: var(--ink); }
   .report-lower-col {
     display: flex; flex-direction: column; gap: 0.75rem;
     min-height: 0; overflow-y: auto;
@@ -764,13 +727,6 @@
   .cache-row .sv { color: var(--good); }
   .cache-meter { height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
   .cache-meter span { display: block; height: 100%; border-radius: 999px; background: var(--good); }
-  .report-lower {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
-    gap: 0.75rem;
-  }
   .report-table-card, .top-models-card {
     display: flex;
     flex-direction: column;
@@ -782,7 +738,8 @@
     flex: none;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.9rem;
+    min-height: 2.25rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -797,33 +754,21 @@
     letter-spacing: 0.06em;
   }
   .report-filter {
-    position: relative;
-    flex: none;
-  }
-  .report-filter input { position: absolute; opacity: 0; pointer-events: none; }
-  .report-filter > span {
     display: inline-flex;
+    flex: none;
     align-items: center;
-    gap: 0.38rem;
-    padding: 0.34rem 0.65rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink-dim);
-    font-size: 0.72rem;
+    gap: 0.4rem;
+    padding: 0.4rem 0.25rem;
     cursor: pointer;
-    transition: 0.15s var(--ease);
+    font-size: 0.8rem;
   }
-  .report-filter > span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--filter-color); }
-  .report-filter input:checked + span { color: var(--ink); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
-  .report-filter input:not(:checked) + span { opacity: 0.48; text-decoration: line-through; }
-  .report-filter input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .report-filter input { accent-color: var(--filter-color); margin: 0; width: 15px; height: 15px; cursor: pointer; }
+  .report-filter input:not(:checked) + span { color: var(--ink-dim); }
   .top-models-card table { min-width: 0; }
   .model-rank { color: var(--ink-faint); font: 500 0.66rem var(--mono); margin-right: 0.45rem; }
 
   @media (max-width: 720px) {
     .report-hero { grid-template-columns: 1fr; }
-    .report-lower { grid-template-columns: 1fr; }
   }
   .toggle-row {
     display: flex;
@@ -854,6 +799,7 @@
     height: 20px;
     flex: none;
   }
+  .switch input:focus-visible + .track { outline: 2px solid var(--accent-2); outline-offset: 2px; }
   .switch input { opacity: 0; width: 0; height: 0; }
   .switch .track {
     position: absolute;
@@ -898,6 +844,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -918,7 +865,7 @@
     .brand { font-size: 0.98rem; }
     .updated { font-size: 0.68rem; }
     .limits-grid { grid-template-columns: 1fr; gap: 0.8rem; }
-    .card-title { font-size: 0.67rem; }
+    .card { padding: 0.8rem; }
   }
   /* --- Limit economics ---------------------------------------------------
      Cards reuse the app's own vocabulary — .card, .limits-head, .card-title,
@@ -970,16 +917,16 @@
   .eco-toolbar { display: flex; gap: 0.25rem; }
   .eco-toggle {
     font: inherit;
-    font-size: 0.68rem;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
+    font-size: 0.76rem;
+    padding: 0.32rem 0.55rem;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-dim);
     cursor: pointer;
   }
   .eco-toggle.active {
-    background: var(--eco-accent, var(--accent));
+    background: var(--ink);
     border-color: transparent;
     color: var(--surface);
     font-weight: 600;
@@ -1011,7 +958,7 @@
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+
     padding: 0.35rem 0.5rem;
     font-size: 0.71rem;
     color: var(--ink);
@@ -1104,7 +1051,7 @@
     font-size: 0.71rem;
     font-weight: 500;
     color: var(--ink-soft);
-    box-shadow: var(--shadow-xs);
+
     white-space: nowrap;
   }
   .eco-top-dot {
@@ -1144,36 +1091,44 @@
     cursor: pointer;
     transition: 0.15s var(--ease);
   }
-  .eco-filter input:checked + span { color: var(--ink); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
-  .eco-filter input:not(:checked) + span { opacity: 0.45; text-decoration: line-through; }
+  .eco-filter input:checked + span { color: var(--ink); border-color: var(--border-strong); }
+  .eco-filter input:not(:checked) + span { color: var(--ink-dim); text-decoration: line-through; }
   .eco-filter input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
   /* --- Usage report: one scroll surface, one story -------------------------- */
   .report-body {
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0 0.35rem 0.4rem 0;
+    padding-bottom: 0.4rem;
+    gap: 0;
+    --report-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     scrollbar-width: thin;
-  }
-  .report-filters {
-    min-height: 2.15rem;
-    padding-bottom: 0.3rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-strong) transparent;
   }
   .report-summary {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.6rem;
+    padding: 1rem 0 1.3rem;
   }
-  .report-summary .stat { min-width: 0; }
-  .report-insights {
+  .report-summary .stat { min-width: 0; border: none; border-radius: 0; padding: 0 1.35rem; }
+  .report-summary .stat + .stat { border-left: 1px solid var(--border); }
+  .report-summary .stat:first-child { padding-left: 0; }
+  .report-summary .value { font: 600 clamp(1.25rem, 2.2vw, 1.7rem)/1.25 var(--font); letter-spacing: -0.035em; }
+  .report-summary .sub { font-size: 0.77rem; margin-top: 0.25rem; }
+  .report-insights, .report-lower {
     display: grid;
-    grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr);
-    gap: 0.75rem;
-    align-items: stretch;
+    grid-template-columns: var(--report-columns);
+    gap: 2.5rem;
+    flex: none;
   }
+  .report-body .card { border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 1.1rem 0; }
+  .report-body .card-title { margin-bottom: 0.45rem; }
+  .report-body .card-title span { font-weight: 400; color: var(--ink-dim); }
+  .report-body .table-scroll { margin: 0; }
+  .stat .value { overflow-wrap: anywhere; }
+  .report-body th:first-child, .report-body td:first-child { padding-left: 0; }
+  .report-body th:last-child, .report-body td:last-child { padding-right: 0; }
   .trend-card { min-width: 0; overflow: hidden; }
+  .trend-empty { margin: 2rem 0; text-align: center; }
   .trend-head {
     display: flex;
     align-items: flex-start;
@@ -1191,7 +1146,7 @@
   .trend-up { color: var(--bad); }
   .trend-down { color: var(--good); }
   .trend-toolbar { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end; }
-  .trend-chart { display: block; width: 100%; height: auto; min-height: 170px; }
+  .trend-chart { display: block; width: 100%; height: auto; }
   .trend-grid { stroke: var(--border); stroke-width: 1; }
   .trend-axis { fill: var(--ink-faint); font: 12px var(--mono); }
   .trend-line {
@@ -1201,15 +1156,10 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .trend-area { fill: url(#trend-fill); stroke: none; }
+  .trend-area { fill: var(--accent-2); opacity: 0.06; }
   .trend-dot { fill: var(--surface); stroke: var(--accent-2); stroke-width: 2; opacity: 0; transition: opacity 0.15s var(--ease); }
   .trend-dot:hover, .trend-dot.last { opacity: 1; }
   .trend-dot.last { fill: var(--accent-2); stroke: var(--surface); }
-  .report-lower {
-    flex: none;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
   .top-models-card .table-scroll {
     overflow: auto;
     max-height: 15rem;
@@ -1221,13 +1171,23 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  @media (max-width: 900px) {
+    .report-insights, .report-lower { gap: 1.5rem; }
+    .donut-wrap { gap: 0.75rem; }
+    .donut-legend { padding-right: 0; scrollbar-gutter: auto; }
+    .trend-axis { font-size: 17px; }
+  }
   @media (max-width: 760px) {
-    .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .report-insights, .report-lower { grid-template-columns: minmax(0, 1fr); }
-    .bars-card { min-width: 0; }
-    .donut-wrap { flex-direction: column; align-items: stretch; }
-    .donut-box { align-self: center; }
+    .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
+    .report-summary .stat:nth-child(odd) { border-left: none; padding-left: 0; }
+    .report-summary .stat:nth-child(even) { padding-right: 0; }
+    .report-insights, .report-lower { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .report-body .card { padding: 0.9rem 0; }
     .trend-toolbar { flex-wrap: nowrap; }
+    .trend-head { flex-wrap: wrap; }
+    .trend-meta { font-size: 0.76rem; }
+    .bar-row-head { gap: 0.25rem; }
+    .bar-row-name, .bar-row-val { font-size: 0.74rem; }
     .eco-panel-head { align-items: flex-start; }
     .eco-head-right { width: 100%; justify-content: flex-start; }
     .eco-top-badge { display: none; }
@@ -1249,25 +1209,36 @@
   .pace-note.over { color: var(--warn); }
   td.zero { color: var(--ink-faint); font-family: var(--mono); }
 
-  .stat { transition: border-color 0.15s var(--ease); }
-  .stat:hover { border-color: var(--border-strong); }
-  .report-summary .stat:first-child .value { color: var(--accent); }
-  .card-title { letter-spacing: 0.09em; }
-
-  /* Horizontal strips fade out at the edge instead of cutting a chip in half */
-  .tabs, .report-filters {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-            mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    padding-right: 24px;
-    scrollbar-width: none;
+  /* Let expanded accounts and wide model tables scroll independently. */
+  .provider-panel { overflow-y: auto; }
+  .provider-panel .models-card { flex: none; }
+  @media (max-width: 480px) {
+    .stat .value { font-size: clamp(1rem, 5vw, 1.25rem); }
+    .tabs { flex-wrap: wrap; row-gap: 0; }
+    .provider-tabs { display: flex; flex: 0 0 100%; gap: 1rem; overflow-x: auto; scrollbar-width: thin; }
+    .tab { min-height: 2.4rem; padding: 0.4rem 0; }
+    .stat .sub { font-size: 0.72rem; }
+    .trend-axis { font-size: 19px; }
+    .trend-head { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem; }
+    .trend-head > div:first-child { display: contents; }
+    .trend-toolbar { grid-column: 2; grid-row: 1 / 3; }
+    .trend-meta { grid-column: 1 / -1; }
+    .top-models-card td.model-name { max-width: 8rem; }
+    .eco-card .stat-row { grid-template-columns: 1fr; }
+    .eco-card .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+    .eco-card .stat .sub { text-align: right; }
   }
-  .report-filters::-webkit-scrollbar { display: none; }
+  @media (max-width: 350px) {
+    .donut-wrap { flex-direction: column; align-items: stretch; }
+    .donut-box { align-self: center; }
+    .top-models-card td.model-name { max-width: 6.75rem; }
+  }
 
   .tab:focus-visible, .eco-toggle:focus-visible, .refresh-btn:focus-visible, summary:focus-visible {
     outline: 2px solid var(--accent-2);
     outline-offset: 2px;
   }
-  footer { opacity: 0.8; }
+  .tab:focus-visible { outline-offset: -2px; }
   .account-details { flex: none; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 0.75rem; }
   .account-details > summary { cursor: pointer; padding: 0.7rem 0.9rem; color: var(--ink-dim); font-size: 0.8rem; }
   .account-detail-body { padding: 0 0.9rem 0.9rem; max-height: 32rem; overflow-y: auto; scrollbar-width: thin; }
@@ -1277,7 +1248,7 @@
   .navbar-controls { display: flex; align-items: center; gap: 1rem; }
   #machine-picker select { font: inherit; font-size: 0.8rem; color: var(--ink); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 1.5rem 0.4rem 0.6rem; max-width: 180px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (max-width: 600px) { .navbar-controls { gap: 0.4rem; } .navbar-controls .updated { display: none; } }
+  @media (max-width: 600px) { .navbar-controls { gap: 0.4rem; } #machine-picker:not([hidden]) + .updated { display: none; } }
 </style>
 </head>
 <body>
@@ -1287,13 +1258,17 @@
       <h1 class="brand"><span class="brand-mark" aria-hidden="true"></span>Bro My Limits</h1>
       <div class="navbar-controls">
         <label id="machine-picker" hidden><span class="sr-only">Machine</span><select id="device-filter" aria-label="Machine"></select></label>
-        <div class="updated" id="updated">loading…</div>
+        <div class="updated" id="updated" data-state="loading">Loading…</div>
       </div>
     </div>
     <nav class="tabs" id="tabs" aria-label="Providers"></nav>
   </header>
 
-  <main id="panels"></main>
+  <div class="usage-alert" id="usage-alert" role="alert" hidden>
+    <span id="usage-message"></span>
+    <button class="refresh-btn" id="retry-usage">Retry</button>
+  </div>
+  <main id="panels"><p class="usage-state empty" role="status">Reading local usage…</p></main>
 
   <footer id="footer">Local · refreshes every 30s · costs from real tokens × published rates</footer>
 </div>
@@ -1345,9 +1320,35 @@ function setReportAccount(accountId, included) {
   const excluded = getReportExcluded();
   if (included) excluded.delete(accountId); else excluded.add(accountId);
   localStorage.setItem(REPORT_EXCLUDED_KEY, JSON.stringify([...excluded]));
-  const totalPanel = document.getElementById('panel-total');
-  if (totalPanel) setHtml(totalPanel, totalReportHtml(lastAllAccounts));
+  refreshReport();
 }
+
+// Track the provider by ID because a usage poll can reorder the legend.
+function reportState() {
+  const panel = document.getElementById('panel-total');
+  const focus = document.activeElement;
+  const key = ['data-report-account', 'data-report-range', 'data-legend-provider'].find(attr => focus?.hasAttribute(attr));
+  return {
+    scrollTop: panel?.querySelector('.report-body')?.scrollTop || 0,
+    focused: key && `[${key}="${CSS.escape(focus.getAttribute(key))}"]`,
+    pinned: panel?.querySelector('[data-legend-provider][aria-pressed="true"]')?.dataset.legendProvider,
+  };
+}
+
+function refreshReport(state = reportState()) {
+  const panel = document.getElementById('panel-total');
+  if (!panel || !setHtml(panel, totalReportHtml(lastAllAccounts))) return;
+  panel.querySelector('.report-body').scrollTop = state.scrollTop;
+  if (state.pinned) {
+    const row = panel.querySelector(`[data-legend-provider="${CSS.escape(state.pinned)}"]`);
+    if (row) setDonutPin(row.closest('.donut-wrap'), row.dataset.legendIndex);
+  }
+  if (state.focused) {
+    const target = panel.querySelector(state.focused) || document.querySelector('.tab.active');
+    target?.focus({ preventScroll: true });
+  }
+}
+
 function toggleHidden(accountId, visible) {
   const hidden = getHidden();
   if (visible) hidden.delete(accountId); else hidden.add(accountId);
@@ -1365,7 +1366,7 @@ function settingsPanelHtml(accounts) {
     <div class="toggle-row">
       <span class="who"><span class="dot ${dotClass(a.provider)}"></span>${esc(accountTitle(a))}</span>
       <label class="switch">
-        <input type="checkbox" data-toggle-account="${a.id}" ${hidden.has(a.id) ? '' : 'checked'} />
+        <input type="checkbox" aria-label="Show ${esc(accountTitle(a))}" data-toggle-account="${a.id}" ${hidden.has(a.id) ? '' : 'checked'} />
         <span class="track"></span>
       </label>
     </div>`).join('');
@@ -1492,7 +1493,7 @@ function usageTrendHtml(accounts, days) {
   const priorCovered = firstDay && firstDay <= dateKey(dateDaysAgo(days * 2 - 1));
   const delta = previous && priorCovered ? ((current - previous) / previous) * 100 : null;
 
-  const W = 760, H = 300, left = 56, right = 10, top = 14, bottom = 28;
+  const W = 620, H = 196, left = 76, right = 10, top = 14, bottom = 30;
   const plotW = W - left - right, plotH = H - top - bottom;
   const max = Math.max(1, ...totals);
   const x = index => days === 1 ? left + plotW / 2 : left + index * (plotW / (days - 1));
@@ -1507,29 +1508,25 @@ function usageTrendHtml(accounts, days) {
   return `<div class="card trend-card">
     <div class="trend-head">
       <div>
-        <h2 class="card-title">Total tokens · ${days === 1 ? 'today' : `${days} days`}</h2>
+        <h2 class="card-title">Total tokens <span>· ${days === 1 ? 'today' : `${days} days`}</span></h2>
         <div class="trend-total">${fmtTok(current)}</div>
         <div class="trend-meta">${fmtTok(current / days)} daily average · ${deltaHtml}</div>
       </div>
       <div class="trend-toolbar" aria-label="Token chart range">
-        ${[1, 7, 30].map(range => `<button class="eco-toggle${range === days ? ' active' : ''}" data-report-range="${range}">${range}d</button>`).join('')}
+        ${[1, 7, 30].map(range => `<button class="eco-toggle${range === days ? ' active' : ''}" aria-pressed="${range === days}" data-report-range="${range}">${range}d</button>`).join('')}
       </div>
     </div>
-    <svg class="trend-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Total tokens for the last ${days} day${days === 1 ? '' : 's'}">
+    ${!current ? '<p class="empty trend-empty">No tokens recorded for this period.</p>' : `<svg class="trend-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Total tokens for the last ${days} day${days === 1 ? '' : 's'}">
       ${[0, 0.5, 1].map(part => {
         const yy = top + plotH * part;
         const value = max * (1 - part);
         return `<line class="trend-grid" x1="${left}" y1="${yy}" x2="${W - right}" y2="${yy}"></line><text class="trend-axis" x="${left - 6}" y="${yy + 3}" text-anchor="end">${fmtTok(value)}</text>`;
       }).join('')}
-      <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="var(--accent-2)" stop-opacity="0.22"></stop>
-        <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="0"></stop>
-      </linearGradient></defs>
       ${days > 1 ? `<polygon class="trend-area" points="${x(0).toFixed(2)},${top + plotH} ${points} ${x(days - 1).toFixed(2)},${top + plotH}"></polygon>` : ''}
       <polyline class="trend-line" points="${points}"></polyline>
       ${totals.map((value, index) => `<circle class="trend-dot${index === days - 1 ? ' last' : ''}" cx="${x(index)}" cy="${y(value)}" r="${days === 1 || index === days - 1 ? 4.5 : 3.5}"><title>${dateLabel(keys[index])}: ${fmtTok(value)} tokens</title></circle>`).join('')}
       ${tickIndexes.map(index => `<text class="trend-axis" x="${x(index)}" y="${H - 7}" text-anchor="${days > 1 && index === 0 ? 'start' : days > 1 && index === days - 1 ? 'end' : 'middle'}">${dateLabel(keys[index])}</text>`).join('')}
-    </svg>
+    </svg>`}
   </div>`;
 }
 
@@ -1558,7 +1555,7 @@ function donutChartHtml(rows, grandCost, grandTokens, metric = 'cost') {
     const color = row.color;
     const valDisplay = isTok ? fmtTok(row.tokens) : fmt$(row.cost);
     return `
-    <div class="bar-row donut-legend-row" data-legend-index="${i}" data-name="${esc(accountTitle(row.account))}" data-cost="${esc(fmt$(row.cost))}" data-pct="${share.toFixed(1)}" data-tokens="${esc(fmtTok(row.tokens))}" style="animation-delay:${0.1 + i * 0.05}s">
+    <div role="button" tabindex="0" aria-pressed="false" data-legend-provider="${esc(row.account.id)}" class="bar-row donut-legend-row" data-legend-index="${i}" data-name="${esc(accountTitle(row.account))}" data-cost="${esc(fmt$(row.cost))}" data-pct="${share.toFixed(1)}" data-tokens="${esc(fmtTok(row.tokens))}" style="animation-delay:${0.1 + i * 0.05}s">
       <div class="bar-row-head">
         <span class="bar-row-name" title="${esc(accountTitle(row.account))}"><span class="legend-swatch" style="background:${color}"></span><span class="bar-row-label">${esc(accountTitle(row.account))}</span></span>
         <span class="bar-row-val">${valDisplay}</span>
@@ -1588,37 +1585,27 @@ function donutChartHtml(rows, grandCost, grandTokens, metric = 'cost') {
 // been. Providers that report only a billed total (OpenCode) or a tick cost
 // (Grok) contribute their tokens and abstain from the money.
 function promptCacheHtml(accounts) {
-  let fresh = 0, read = 0, write = 0, saved = 0, premium = 0, wouldCost = 0;
-  let unpriced = false;
-  const rows = [];
-  for (const a of accounts) {
-    const c = a.cache;
-    if (!c || (!c.cacheRead && !c.freshInput)) continue;
-    fresh += c.freshInput; read += c.cacheRead; write += c.cacheWrite;
-    saved += c.savedUsd; premium += c.writePremiumUsd; wouldCost += c.wouldHaveCostUsd;
-    unpriced = unpriced || c.unpriced;
-    rows.push({ name: accountTitle(a), hit: c.hitRate, saved: c.netSavedUsd, provider: a.provider });
-  }
-  if (!rows.length) return '';
-  rows.sort((x, y) => y.saved - x.saved || y.hit - x.hit);
-  const denom = fresh + read;
-  const hit = denom ? read / denom : 0;
-  const net = saved - premium;
-  const spent = accounts.reduce((sum, a) => sum + (a.allTime?.cost || 0), 0);
-
-  const best = rows[0];
+  const summary = promptCacheSummary(accounts);
+  if (!summary) return '';
+  const { fresh, read, write, hit, net, spent, unpriced, best } = summary;
   return `<div class="card cache-card" title="${fmtTok(read)} cached reads, ${fmtTok(write)} cache writes, ${fmtTok(fresh)} fresh input">
-      <h2 class="card-title">Prompt cache · all time</h2>
-      <div class="cache-hero">
+      <h2 class="card-title">Prompt cache <span>· all time</span></h2>
+      ${hit == null ? `<div class="cache-hero">
+        <span class="big">${fmtTok(write)}</span>
+        <span class="cap">cache-write tokens</span>
+      </div>` : `<div class="cache-hero">
         <span class="big">${(hit * 100).toFixed(1)}%</span>
         <span class="cap">of input tokens served from cache</span>
       </div>
-      <div class="cache-meter"><span style="width:${(hit * 100).toFixed(1)}%"></span></div>
+      <div class="cache-meter"><span style="width:${(hit * 100).toFixed(1)}%"></span></div>`}
       <div class="cache-note">
-        Saved <span class="cache-saved">${fmt$(net)}</span>:
-        ${fmt$(spent)} spent, not ${fmt$(spent + net)}.
-        ${best && best.saved ? `Most from ${best.name}.` : ''}
-        ${unpriced ? '<br>Providers reporting only a billed total contribute tokens, not savings.' : ''}
+        <dl class="cache-amounts">
+          <dt>Estimated spend</dt><dd>${fmt$(spent)}</dd>
+          <dt>Without caching</dt><dd>${fmt$(spent + net)}</dd>
+          <dt>Net savings</dt><dd>${net < 0 ? '−' : ''}${fmt$(Math.abs(net))}</dd>
+        </dl>
+        ${best.cache.netSavedUsd > 0 ? `<p>Most savings from ${esc(accountTitle(best))}.</p>` : ''}
+        ${unpriced ? '<p>Savings exclude models without separate cache prices.</p>' : ''}
       </div>
     </div>`;
 }
@@ -1675,7 +1662,7 @@ function totalReportHtml(accounts) {
       <div class="report-summary">${costStats}</div>
       <div class="report-insights">
         <div class="card bars-card">
-          <h2 class="card-title">Tokens by provider · all time</h2>
+          <h2 class="card-title">Tokens by provider <span>· all time</span></h2>
           ${donut}
         </div>
         ${usageTrendHtml(includedAccounts, range)}
@@ -1683,7 +1670,7 @@ function totalReportHtml(accounts) {
       <div class="report-lower">
         ${promptCacheHtml(includedAccounts) || '<div class="card"><h2 class="card-title">Prompt cache</h2><p class="empty">No cache data reported yet.</p></div>'}
         <div class="card top-models-card">
-          <h2 class="card-title">Top 5 models · all time</h2>
+          <h2 class="card-title">Top 5 models <span>· all time</span></h2>
           <div class="table-scroll"><table>
             <thead><tr><th>Model</th><th>Tokens</th><th>Cost</th></tr></thead>
             <tbody>${modelRows || '<tr><td colspan="3" class="empty">No included usage data</td></tr>'}</tbody>
@@ -1712,8 +1699,7 @@ document.addEventListener('click', (e) => {
   const range = e.target.closest('[data-report-range]');
   if (range) {
     reportSetRange(Number(range.dataset.reportRange));
-    const totalPanel = document.getElementById('panel-total');
-    if (totalPanel) setHtml(totalPanel, totalReportHtml(lastAllAccounts));
+    refreshReport();
     return;
   }
 });
@@ -1730,6 +1716,13 @@ function donutDetailHtml(el) {
     <span class="donut-total">${el.dataset.cost}</span>
     <span class="donut-detail-meta">${el.dataset.pct}% · ${el.dataset.tokens} tokens</span>`;
 }
+
+document.addEventListener('keydown', e => {
+  if (e.target.matches('.donut-legend-row') && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
 
 function donutSync(wrap, idx) {
   wrap.querySelectorAll('[data-seg-index]').forEach(seg => seg.classList.toggle('donut-fade', seg.dataset.segIndex !== idx));
@@ -1765,32 +1758,23 @@ document.addEventListener('mouseout', (e) => {
   donutResetCenter(wrap);
 });
 
+function setDonutPin(wrap, idx) {
+  wrap.dataset.pinned = idx;
+  wrap.querySelectorAll('[data-seg-index], [data-legend-index]').forEach(el => {
+    const selected = (el.dataset.segIndex ?? el.dataset.legendIndex) === idx;
+    el.classList.toggle('pinned', selected);
+    if (el.hasAttribute('data-legend-index')) el.setAttribute('aria-pressed', String(selected));
+  });
+  donutResetCenter(wrap);
+}
+
 document.addEventListener('click', (e) => {
   const hit = e.target.closest('[data-seg-index], [data-legend-index]');
   const wrap = hit ? hit.closest('.donut-wrap') : document.querySelector('.donut-wrap');
   if (!wrap) return;
-  if (!hit) {
-    wrap.dataset.pinned = '';
-    wrap.querySelectorAll('.pinned').forEach(n => n.classList.remove('pinned'));
-    donutResetCenter(wrap);
-    return;
-  }
-  const idx = hit.dataset.segIndex != null ? hit.dataset.segIndex : hit.dataset.legendIndex;
-  if (wrap.dataset.pinned === idx) {
-    wrap.dataset.pinned = '';
-    wrap.querySelectorAll('.pinned').forEach(n => n.classList.remove('pinned'));
-    donutResetCenter(wrap);
-    return;
-  }
-  wrap.dataset.pinned = idx;
-  wrap.querySelectorAll('.pinned').forEach(n => n.classList.remove('pinned'));
-  wrap.querySelectorAll('[data-seg-index], [data-legend-index]').forEach(el => {
-    const k = el.dataset.segIndex != null ? el.dataset.segIndex : el.dataset.legendIndex;
-    el.classList.toggle('pinned', k === idx);
-  });
-  wrap.querySelector('.donut-center').innerHTML = donutDetailHtml(hit);
+  const idx = hit?.dataset.segIndex ?? hit?.dataset.legendIndex;
+  setDonutPin(wrap, !hit || wrap.dataset.pinned === idx ? '' : idx);
 });
-
 
 function statRow(section) {
   if (section.usageTracked === false) {
@@ -2120,7 +2104,7 @@ let refreshing = false;
 async function refreshLimits(accountId) {
   if (refreshing) return;
   refreshing = true;
-  document.querySelectorAll('.refresh-btn').forEach(b => { b.disabled = true; });
+  document.querySelectorAll('.refresh-btn[data-account]').forEach(b => { b.disabled = true; });
   const btn = document.querySelector(`.refresh-btn[data-account="${accountId}"]`);
   if (btn) btn.textContent = '…';
   try {
@@ -2128,23 +2112,29 @@ async function refreshLimits(accountId) {
     const result = await res.json();
     const time = new Date().toLocaleTimeString();
     const r = result[accountId];
-    lastRefreshNoteByAccount[accountId] = (r?.live ? 'refreshed live' : 'still rate-limited, showing last known reading') + ' (' + time + ')';
+    // Let the Antigravity card show a configuration error or a note on cached limits.
+    if (accountId === 'antigravity-default' && (r?.error || r?.note)) delete lastRefreshNoteByAccount[accountId];
+    else lastRefreshNoteByAccount[accountId] = (r?.live ? 'refreshed live' : 'still rate-limited, showing last known reading') + ' (' + time + ')';
   } catch {
     lastRefreshNoteByAccount[accountId] = 'Refresh request failed — dashboard server may be down.';
   } finally {
+    // An identical result (including a repeated configuration error) skips the DOM update.
+    if (btn) btn.textContent = 'Refresh';
+    document.querySelectorAll('.refresh-btn[data-account]').forEach(b => { b.disabled = false; });
     refreshing = false;
     load();
   }
 }
 
 document.addEventListener('click', (e) => {
-  const btn = e.target.closest('.refresh-btn');
+  const btn = e.target.closest('.refresh-btn[data-account]');
   if (btn) refreshLimits(btn.dataset.account);
 });
 
 // A mouse wheel scrolls the overflowing tab and filter strips sideways.
 document.addEventListener('wheel', (e) => {
-  const strip = e.target.closest('.tabs, .report-filters');
+  const providers = e.target.closest('.provider-tabs');
+  const strip = providers?.clientWidth ? providers : e.target.closest('.tabs, .report-filters');
   if (!strip || strip.scrollWidth <= strip.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   strip.scrollLeft += e.deltaY;
   e.preventDefault();
@@ -2154,6 +2144,9 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   const btn = e.target.closest('.tab');
   if (!btn) return;
   setActiveTab(btn.dataset.id);
+  document.querySelector('.tab.active')?.removeAttribute('aria-current');
+  btn.setAttribute('aria-current', 'page');
+  btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + btn.dataset.id));
 });
@@ -2581,19 +2574,22 @@ function ensureLayout(allAccounts, visibleAccounts) {
     : 'total';
 
   document.getElementById('tabs').innerHTML =
-    `<button class="tab report-tab${activeId === 'total' ? ' active' : ''}" data-id="total"><span class="dot"></span>Total Reports</button>` +
-    `<button class="tab report-tab${activeId === 'limits' ? ' active' : ''}" data-id="limits"><span class="dot"></span>Limit Economics</button>` +
-    visibleAccounts.map(a => `
+    `<button class="tab report-tab${activeId === 'total' ? ' active' : ''}" data-id="total">Total Reports</button>` +
+    `<button class="tab report-tab${activeId === 'limits' ? ' active' : ''}" data-id="limits">Limit Economics</button>` +
+    `<div class="provider-tabs">` + visibleAccounts.map(a => `
       <button class="tab${a.id === activeId ? ' active' : ''}" data-id="${a.id}" style="--tab-accent:var(${accentVar(a.provider)})">
         <span class="dot ${dotClass(a.provider)}"></span>${esc(accountTitle(a))}
       </button>`).join('') +
-    `<button class="tab settings-tab${activeId === 'settings' ? ' active' : ''}" data-id="settings">Settings</button>`;
+    `<button class="tab settings-tab${activeId === 'settings' ? ' active' : ''}" data-id="settings">Settings</button></div>`;
+  const current = document.querySelector('.tab.active');
+  current.setAttribute('aria-current', 'page');
+  current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
   document.getElementById('panels').innerHTML =
     `<div class="panel${activeId === 'total' ? ' active' : ''}" id="panel-total">${totalReportHtml(allAccounts)}</div>` +
     `<div class="panel${activeId === 'limits' ? ' active' : ''}" id="panel-limits">${limitEconomicsHtml(limitHistoryData)}</div>` +
     visibleAccounts.map(a => `
-      <div class="panel${a.id === activeId ? ' active' : ''}" id="panel-${a.id}" style="--tab-accent:var(${accentVar(a.provider)})">
+      <div class="panel provider-panel${a.id === activeId ? ' active' : ''}" id="panel-${a.id}" style="--tab-accent:var(${accentVar(a.provider)})">
         ${a.usageSources?.length > 1 ? `<p class="usage-sources">Includes ${a.usageSources.slice(1).map(esc).join(' + ')}</p>` : ''}
         <p class="limit-stale usage-error" id="usage-error-${a.id}" hidden></p>
         ${LIMITLESS_PROVIDERS.has(a.provider) ? '' : `<div class="card" id="limits-${a.id}"></div>`}
@@ -2633,22 +2629,51 @@ function renderMesh(mesh) {
   document.getElementById('footer').textContent = 'Refreshes every 30s · costs from real tokens × published rates';
 }
 
+const usageAlert = document.getElementById('usage-alert');
+const retryUsage = document.getElementById('retry-usage');
 async function load() {
-  const res = await fetch('/api/usage');
-  const data = await res.json();
+  if (retryUsage.disabled) return;
+  retryUsage.disabled = true;
+  let data;
+  try {
+    const res = await fetch('/api/usage');
+    if (!res.ok) throw new Error('Usage request failed');
+    data = await res.json();
+    if (!Array.isArray(data.accounts)) throw new Error('Invalid usage response');
+  } catch {
+    const updated = document.getElementById('updated');
+    updated.dataset.state = 'error';
+    if (!lastSnapshot) {
+      updated.textContent = 'Unavailable';
+      document.getElementById('panels').replaceChildren();
+    }
+    document.getElementById('usage-message').textContent = lastSnapshot
+      ? 'Refresh failed. Showing the last report.'
+      : 'Could not load usage. Check that Bro My Limits is running.';
+    usageAlert.hidden = false;
+    return;
+  } finally {
+    retryUsage.disabled = false;
+  }
+  usageAlert.hidden = true;
   render(data);
 }
+retryUsage.addEventListener('click', load);
 
 function render(data) {
   lastSnapshot = data;
   if (data.mesh) renderMesh(data.mesh);
   if (selectedDevice && selectedDevice !== 'all') data = { ...data, accounts: data.accounts.filter(a => a.machineId === selectedDevice) };
   lastFetchedAt = data.fetchedAt;
-  document.getElementById('updated').textContent = 'updated ' + new Date(data.fetchedAt).toLocaleTimeString();
+  document.getElementById('updated').dataset.state = 'ready';
+  document.getElementById('updated').textContent = 'Updated ' + new Date(data.fetchedAt).toLocaleTimeString();
   if (!data.accounts || !data.accounts.length) {
     lastAllAccounts = []; lastSourceAccounts = []; builtForIds = null;
     document.getElementById('tabs').innerHTML = '';
-    document.getElementById('panels').innerHTML = '<p class="empty">No Claude, Codex, Grok, Antigravity, OpenCode, or Devin accounts available for this device selection.</p>';
+    document.getElementById('panels').innerHTML = `<div class="usage-state" role="status">
+      <h2>No accounts found</h2>
+      <p>${selectedDevice && selectedDevice !== 'all' ? 'Try another machine or select All machines.' : 'Start a session in a supported coding agent. New usage appears on the next refresh.'}</p>
+    </div>`;
     return;
   }
 
@@ -2658,10 +2683,9 @@ function render(data) {
   const hidden = getHidden();
   const visible = data.accounts.filter(a => !hidden.has(a.id));
 
+  const state = reportState();
   ensureLayout(data.accounts, visible);
-
-  const totalPanel = document.getElementById('panel-total');
-  if (totalPanel) setHtml(totalPanel, totalReportHtml(data.accounts));
+  refreshReport(state);
   renderLimitEconomics();
 
   for (const a of visible) {
@@ -2697,16 +2721,13 @@ window.onerror = (msg, src, line, col, err) => {
   if (panels && !panels.querySelector('.js-error')) {
     const div = document.createElement('div');
     div.className = 'js-error';
-    div.style.cssText = 'padding:1rem;background:#bf493f22;border:1px solid #bf493f;border-radius:8px;font-family:monospace;font-size:0.78rem;color:#bf493f;margin:1rem';
+    div.style.cssText = 'padding:1rem;border:1px solid var(--bad);border-radius:var(--radius);font-family:monospace;font-size:0.78rem;color:var(--bad);margin:1rem';
     div.textContent = `JS Error: ${msg} (line ${line})`;
     panels.prepend(div);
   }
   return false;
 };
-load().catch(e => {
-  const panels = document.getElementById('panels');
-  if (panels) panels.innerHTML = `<p class="empty" style="color:var(--bad)">Failed to load usage data: ${esc(e.message)}</p>`;
-});
+load();
 loadLimitHistory();
 setInterval(load, 30000);
 // The ledger only gains a row when a percentage ticks or on its 30-minute

@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const limitHistory = require('../limit-history');
-const { claudeModelCost, codexBucketCost, codexTurnCost, formatCodexLocalRateLimits } = require('../server');
+const { cacheStatsFor, priceFolded, claudeBucketCost, claudeModelCost, codexBucketCost, codexTurnCost, formatCodexLocalRateLimits } = require('../server');
 
 test('Codex limit windows keep 5h, 7d, and 30d readings separate', () => {
   assert.deepEqual(limitHistory.classifyCodexWindow(300), { key: 'session', label: 'Session (5h)' });
@@ -181,4 +181,35 @@ test('live rows only extend the backfill, so a price-table jump in them is not r
   const out = limitHistory.stitchLiveOntoBackfill(back, live);
   assert.deepEqual(out.map((r) => r.cost), [100, 110, 110, 140]);
   assert.deepEqual(out.map((r) => r.tok), [1000, 2000, 2000, 5000]);
+});
+
+test('Codex prompt savings span both Sol rates without splitting the model', () => {
+  const rows = ['2026-08-20', '2026-08-21'].map(date => ({
+    date, modelName: 'gpt-5.6-sol', tokens: { input: 1_000_000, cacheRead: 1_000_000 },
+  }));
+  const stats = cacheStatsFor(rows, 'codex');
+  const buckets = new Map(rows.map(r => [r.date + '|' + r.modelName, { output: 0, input: 0, ...r.tokens }]));
+  assert.deepEqual(priceFolded(buckets, codexBucketCost, 'codex').cache, stats);
+  assert.equal(stats.wouldHaveCostUsd, 5 + 4);
+  assert.equal(stats.netSavedUsd, 4.5 + 3.6);
+  assert.equal(stats.hitRate, 0.5);
+  assert.deepEqual(stats.models, [{
+    modelName: 'gpt-5.6-sol', freshInput: 2_000_000, cacheRead: 2_000_000,
+    hitRate: 0.5, savedUsd: stats.netSavedUsd,
+  }]);
+});
+
+test('Claude cache reads and write premiums use the Sonnet 5 rate on each day', () => {
+  const rows = ['2026-08-31', '2026-09-01'].map(date => ({
+    date, modelName: 'claude-sonnet-5', tokens: { cacheRead: 1_000_000, cacheWrite: 1_000_000 },
+  }));
+  const stats = cacheStatsFor(rows, 'claude');
+  const buckets = new Map(rows.map(r => [r.date + '|' + r.modelName, { output: 0, input: 0, ...r.tokens }]));
+  assert.deepEqual(priceFolded(buckets, claudeBucketCost, 'claude').cache, stats);
+  assert.equal(stats.wouldHaveCostUsd, 2 + 3);
+  assert.equal(stats.savedUsd, 1.8 + 2.7);
+  assert.equal(stats.writePremiumUsd, 0.5 + 0.75);
+  assert.equal(stats.netSavedUsd, 3.25);
+  assert.equal(stats.models.length, 1);
+  assert.ok(Math.abs(stats.models[0].savedUsd - stats.netSavedUsd) < 1e-9);
 });
